@@ -1,16 +1,28 @@
-# React + Vite
+# Блог
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Рівень: B
 
-Currently, two official plugins are available:
+## Запуск: Після завантаження ціього репозиторію встановіть залежності командою 'npm install', після чого запустіть dev-сервер командою 'npm run dev' та відкрийте в баузері [http://localhost:5173/](http://localhost:5173/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Vercel: [link](https://react-blog-mu.vercel.app/)
 
-## React Compiler
+## Дерево компонентів
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```mermaid
+flowchart TD
+  App --> RouterProvider
+  RouterProvider --> Layout
+  Layout --> Outlet
+  Outlet --> HomePage
+  Outlet --> PostPage
+  Outlet --> NotFoundPage
+  HomePage --> PostList
+  PostList --> PostCard["PostCard × N"]
+  PostPage -.->|"помилка 404"| NotFoundPage
+```
 
-## Expanding the ESLint configuration
+## Підсумок за рівнями
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Використання AI
+
+Ші було використано для організації роботи, пояснення помилок, пояснення матеріалу необхідного для написання проекту
