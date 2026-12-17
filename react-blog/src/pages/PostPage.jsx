@@ -3,6 +3,7 @@ import { useRequest } from '../hooks/useRequest'
 import NotFoundPage from './NotFoundPage'
 import PostAuthor from '../components/PostAuthor'
 import Comments from '../components/Comments'
+import SavePostButton from '../components/SavePostButton'
 
 export default function PostPage() {
   const { id } = useParams()
@@ -25,6 +26,7 @@ export default function PostPage() {
   return (
     <article>
       <h1>{post.title}</h1>
+      <SavePostButton post={post} />
       <PostAuthor userId={post.userId} />
       <p>{post.body}</p>
       <Comments postId={post.id} />
