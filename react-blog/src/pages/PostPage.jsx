@@ -1,25 +1,33 @@
 import { Link, useParams } from 'react-router'
 import { useRequest } from '../hooks/useRequest'
 import NotFoundPage from './NotFoundPage'
+import PostAuthor from '../components/PostAuthor'
+import Comments from '../components/Comments'
 
 export default function PostPage() {
   const { id } = useParams()
-  const { data: post, error, isPending } = useRequest(`/posts/${id}`)
+  const {
+    data: post,
+    error: postError,
+    isPending: postIsPending,
+  } = useRequest(`/posts/${id}`)
 
-  if (isPending) {
+  if (postIsPending) {
     return <p>Loading...</p>
   }
-  if (error) {
-    if (error.status === 404) {
+  if (postError) {
+    if (postError.status === 404) {
       return <NotFoundPage />
     }
-    return <p role="alert">Error: {error.message}</p>
+    return <p role="alert">Error: {postError.message}</p>
   }
 
   return (
     <article>
       <h1>{post.title}</h1>
+      <PostAuthor userId={post.userId} />
       <p>{post.body}</p>
+      <Comments postId={post.id} />
       {post.tags?.length > 0 && (
         <ul aria-label="Tags">
           {post.tags.map((tag) => (
