@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { post } from '../api/client'
@@ -9,7 +9,6 @@ const userId = 1
 export default function CommentForm({ postId, onAdded }) {
   const [serverError, setServerError] = useState('')
   const [status, setStatus] = useState('')
-  const isSubmittingRef = useRef(false)
   const {
     register,
     handleSubmit,
@@ -22,49 +21,37 @@ export default function CommentForm({ postId, onAdded }) {
   })
 
   async function submitComment({ body }) {
+    if (isSubmitting) return
     setServerError('')
     setStatus('')
-
     try {
-      const comment = await post('/comments/add', { body, postId, userId })
+      const comment = await post('/comments/add', {
+        body,
+        postId: Number(postId),
+        userId,
+      })
       reset()
       onAdded(comment)
       setStatus('Comment added')
-    } catch (error) {
-      setServerError(error.message)
-    } finally {
-      isSubmittingRef.current = false
+    } catch (err) {
+      setServerError(err.message)
     }
-  }
-
-  function handleFormSubmit(event) {
-    if (isSubmittingRef.current) {
-      event.preventDefault()
-      return
-    }
-
-    isSubmittingRef.current = true
-    handleSubmit(submitComment, () => {
-      isSubmittingRef.current = false
-    })(event)
   }
 
   return (
-    <form noValidate onSubmit={handleFormSubmit}>
+    <form noValidate onSubmit={handleSubmit(submitComment)}>
       <label htmlFor="comment-body">Comment</label>
       <textarea
         id="comment-body"
-        aria-invalid={errors.body ? 'true' : 'false'}
-        aria-describedby={errors.body ? 'comment-body-error' : undefined}
         {...register('body')}
+        aria-invalid={errors.body ? 'true' : 'false'}
+        aria-describedby="comment-body-error"
       />
-      {errors.body && (
-        <p id="comment-body-error" role="alert">
-          {errors.body.message}
-        </p>
-      )}
-      {serverError && <p role="alert">{serverError}</p>}
-      {status && <p role="status">{status}</p>}
+      <p id="comment-body-error">{errors.body?.message}</p>
+      <p role="alert">
+        {serverError && `Failed to add comment: ${serverError}`}
+      </p>
+      <p role="status">{status}</p>
       <button type="submit" aria-disabled={isSubmitting}>
         {isSubmitting ? 'Sending…' : 'Send'}
       </button>
