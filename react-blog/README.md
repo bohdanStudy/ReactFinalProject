@@ -10,15 +10,19 @@
 
 ```mermaid
 flowchart TD
-  App --> RouterProvider
-  RouterProvider --> Layout
-  Layout --> Outlet
-  Outlet --> HomePage
-  Outlet --> PostPage
-  Outlet --> NotFoundPage
-  HomePage --> PostList
-  PostList --> PostCard["PostCard × N"]
-  PostPage -.->|"помилка 404"| NotFoundPage
+  Ctx[("SavedContext: saved posts")]
+  Disp[("SavedDispatchContext: dispatch")]
+  Ctx -- saved --> Layout
+  Ctx -- saved --> SavedPage
+  Ctx -- saved --> SavePostButton
+  SavePostButton -- "dispatch post_saved / post_unsaved" --> Disp
+  SavedPage -- "dispatch post_unsaved" --> Disp
+  Disp -.-> Ctx
+  HomePage -.->|"GET /posts"| API[("DummyJSON API")]
+  PostPage -.->|"GET /posts/:id"| API
+  PostAuthor -.->|"GET /users/:id"| API
+  Comments -.->|"GET /posts/:id/comments"| API
+  CommentForm -.->|"POST /comments/add"| API
 ```
 
 ## Підсумок за рівнями
