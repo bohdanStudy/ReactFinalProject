@@ -1,32 +1,78 @@
 # Блог
 
-## Рівень: B
+Односторінковий застосунок на React: читання дописів, коментарі, форма нового коментаря та список збережених дописів. Дані беруться з публічного API DummyJSON.
 
-## Запуск: Після завантаження ціього репозиторію встановіть залежності командою 'npm install', після чого запустіть dev-сервер командою 'npm run dev' та відкрийте в баузері [http://localhost:5173/](http://localhost:5173/)
+## Рівень
 
-## Vercel: [link](https://react-blog-mu.vercel.app/)
+B
+
+## Демо
+
+[react-blog-mu.vercel.app](https://react-blog-mu.vercel.app/)
+
+## Запуск
+
+```bash
+npm install
+npm run dev
+npm run lint
+npm run format:check
+npm run build
+```
 
 ## Дерево компонентів
 
 ```mermaid
 flowchart TD
-  Ctx[("SavedContext: saved posts")]
-  Disp[("SavedDispatchContext: dispatch")]
-  Ctx -- saved --> Layout
-  Ctx -- saved --> SavedPage
-  Ctx -- saved --> SavePostButton
-  SavePostButton -- "dispatch post_saved / post_unsaved" --> Disp
-  SavedPage -- "dispatch post_unsaved" --> Disp
-  Disp -.-> Ctx
-  HomePage -.->|"GET /posts"| API[("DummyJSON API")]
-  PostPage -.->|"GET /posts/:id"| API
-  PostAuthor -.->|"GET /users/:id"| API
-  Comments -.->|"GET /posts/:id/comments"| API
-  CommentForm -.->|"POST /comments/add"| API
+App --> RouterProvider
+RouterProvider --> Layout
+Layout --> Outlet
+Outlet --> HomePage
+Outlet --> PostPage
+Outlet --> SavedPage
+Outlet --> NotFoundPage
+HomePage --> PostList
+PostList --> PostCard["PostCard × N"]
+PostCard --> SavePostButton
+PostPage --> SavePostButton
+PostPage --> PostAuthor
+PostPage --> Comments
+Comments --> CommentForm
+PostPage -.->|"404"| NotFoundPage
 ```
+
+## Потік даних
+
+```mermaid
+flowchart TD
+Store[("savedStore (Zustand): saved, savePost, unsavePost")]
+Store -- "saved.length" --> Layout
+Store -- saved --> SavedPage
+Store -- "isSaved" --> SavePostButton
+SavePostButton -- "savePost / unsavePost" --> Store
+SavedPage -- unsavePost --> Store
+HomePage -.->|"GET /posts"| API[("DummyJSON API")]
+PostPage -.->|"GET /posts/:id"| API
+PostAuthor -.->|"GET /users/:id"| API
+Comments -.->|"GET /posts/:id/comments"| API
+CommentForm -.->|"POST /comments/add"| API
+```
+
+## Доступність
+
+Перевірка axe DevTools на маршрутах `/`, `/posts/1`, `/saved`, `/qwerty`: було N порушень, стало 0. Основний сценарій (відкрити допис, зберегти, додати коментар) проходить лише клавіатурою.
 
 ## Підсумок за рівнями
 
+- **E:** компоненти й пропси, `useState`/`useEffect`, список із `key`, керована форма, ESLint і Prettier, Vercel.
+- **D:** React Router (`/posts/:id`, 404), `vercel.json`, модуль API, стани завантаження, помилки й порожнього результату, скасування запитів через `AbortController`.
+- **C:** власний хук `useRequest`, спільний стан збережених дописів, форма коментаря на React Hook Form + Zod з `POST`, перевірка axe.
+- **B:** спільний стан у Zustand; патерн Container/Presentational (`PostPage` + `PostView`).
+
+## Патерн: Container/Presentational
+
+`PostPage` відповідає за дані (запит, завантаження, помилки, 404), `PostView` лише малює допис з пропсів і не має хуків. Автор, коментарі й кнопка «Save» передаються у нього готовими елементами. Перевага: розмітку можна змінювати й показувати окремо від мережі, а логіку запитів міняти, не чіпаючи розмітки.
+
 ## Використання AI
 
-Ші було використано для організації роботи, пояснення помилок, пояснення матеріалу необхідного для написання проекту
+(твій текст нижче)
