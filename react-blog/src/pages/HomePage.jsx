@@ -16,6 +16,7 @@ export default function HomePage() {
 
   return (
     <>
+      <h1>Posts</h1>
       <PostList posts={data.posts} />
     </>
   )

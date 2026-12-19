@@ -7,9 +7,11 @@ export default function Layout() {
   return (
     <>
       <header>
-        <Link to="/">Home</Link>
-        {' | '}
-        <Link to="/saved">Saved: {posts.length}</Link>
+        <nav aria-label="Main">
+          <Link to="/">Home</Link>
+          {' | '}
+          <Link to="/saved">Saved: {posts.length}</Link>
+        </nav>
       </header>
       <main>
         <Outlet />
