@@ -1,9 +1,9 @@
 import { Link } from 'react-router'
-import { useSavedContext, useSavedItemsContext } from '../state/savedContext'
+import { useSavedContext, useSavedDispatch } from '../state/savedContext'
 
 export default function SavedPage() {
   const posts = useSavedContext()
-  const dispatch = useSavedItemsContext()
+  const dispatch = useSavedDispatch()
 
   if (posts.length === 0) {
     return (
@@ -23,9 +23,7 @@ export default function SavedPage() {
             <Link to={`/posts/${post.id}`}>{post.title}</Link>
             <button
               type="button"
-              onClick={() =>
-                dispatch({ type: 'post_unsaved', data: post.id })
-              }
+              onClick={() => dispatch({ type: 'post_unsaved', data: post.id })}
             >
               Remove
             </button>

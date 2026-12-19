@@ -10,4 +10,18 @@ async function get(path, { signal } = {}) {
   return response.json()
 }
 
-export { get }
+async function post(path, body) {
+  const response = await fetch(API_URL + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!response.ok) {
+    const error = new Error('Failed to post to ' + path)
+    error.status = response.status
+    throw error
+  }
+  return response.json()
+}
+
+export { get, post }

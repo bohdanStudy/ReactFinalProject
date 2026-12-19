@@ -1,12 +1,12 @@
 import { useReducer } from 'react'
 import savedReducer from './savedReducer'
-import { SavedContext, SavedItemsContext } from './savedContext'
+import { SavedContext, SavedDispatchContext } from './savedContext'
 
 export default function SavedProvider({ children }) {
   const [posts, dispatch] = useReducer(savedReducer, [])
   return (
     <SavedContext value={posts}>
-      <SavedItemsContext value={dispatch}>{children}</SavedItemsContext>
+      <SavedDispatchContext value={dispatch}>{children}</SavedDispatchContext>
     </SavedContext>
   )
 }

@@ -29,7 +29,7 @@ export default function PostPage() {
       <SavePostButton post={post} />
       <PostAuthor userId={post.userId} />
       <p>{post.body}</p>
-      <Comments postId={post.id} />
+      <Comments key={id} postId={post.id} />
       {post.tags?.length > 0 && (
         <ul aria-label="Tags">
           {post.tags.map((tag) => (

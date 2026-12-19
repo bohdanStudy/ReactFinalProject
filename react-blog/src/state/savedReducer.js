@@ -1,4 +1,4 @@
-const savedReducer = (state = [], action) => {
+const savedReducer = (state, action) => {
   switch (action.type) {
     case 'post_saved':
       return state.some((post) => post.id === action.data.id)
@@ -7,8 +7,8 @@ const savedReducer = (state = [], action) => {
     case 'post_unsaved':
       return state.filter((post) => post.id !== action.data)
     default:
-      return state
+      throw new Error('Unknown action: ' + action.type)
   }
-};
+}
 
-export default savedReducer;
+export default savedReducer
