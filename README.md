@@ -45,17 +45,29 @@ PostPage -.->|"404"| NotFoundPage
 
 ```mermaid
 flowchart TD
-Store[("savedStore (Zustand): saved, savePost, unsavePost")]
-Store -- "saved.length" --> Layout
-Store -- saved --> SavedPage
-Store -- "isSaved" --> SavePostButton
-SavePostButton -- "savePost / unsavePost" --> Store
-SavedPage -- unsavePost --> Store
-HomePage -.->|"GET /posts"| API[("DummyJSON API")]
-PostPage -.->|"GET /posts/:id"| API
-PostAuthor -.->|"GET /users/:id"| API
-Comments -.->|"GET /posts/:id/comments"| API
-CommentForm -.->|"POST /comments/add"| API
+  Store[("savedStore (Zustand): saved, savePost, unsavePost")]
+  Store -- "saved.length" --> Layout
+  Store -- saved --> SavedPage
+  Store -- "isSaved" --> SavePostButton
+  SavePostButton -- "savePost / unsavePost" --> Store
+  SavedPage -- unsavePost --> Store
+
+  Query[("HomePage state: searchQuery")]
+  Query -- value --> SearchInput["search input"]
+  SearchInput -- "onChange: setSearchQuery" --> Query
+  HomePage -- "filteredPosts" --> PostList
+
+  Added[("Comments state: added")]
+  Comments -- "postId, onAdded" --> CommentForm
+  CommentForm -- "onAdded(comment)" --> Comments
+  Comments -- "setAdded" --> Added
+  Added -- "[...data.comments, ...added]" --> Comments
+
+  HomePage -.->|"GET /posts"| API[("DummyJSON API")]
+  PostPage -.->|"GET /posts/:id"| API
+  PostAuthor -.->|"GET /users/:id"| API
+  Comments -.->|"GET /posts/:id/comments"| API
+  CommentForm -.->|"POST /comments/add"| API
 ```
 
 ## Доступність
@@ -64,7 +76,7 @@ CommentForm -.->|"POST /comments/add"| API
 
 ## Підсумок за рівнями
 
-- **E:** компоненти й пропси, `useState`/`useEffect`, список із `key`, керована форма, ESLint і Prettier, Vercel.
+- **E:** компоненти й пропси, `useState`/`useEffect`, список із `key`, керована форма, керована форма пошуку ESLint і Prettier, Vercel.
 - **D:** React Router (`/posts/:id`, 404), `vercel.json`, модуль API, стани завантаження, помилки й порожнього результату, скасування запитів через `AbortController`.
 - **C:** власний хук `useRequest`, спільний стан збережених дописів, форма коментаря на React Hook Form + Zod з `POST`, перевірка axe.
 - **B:** спільний стан у Zustand; патерн Container/Presentational (`PostPage` + `PostView`).
