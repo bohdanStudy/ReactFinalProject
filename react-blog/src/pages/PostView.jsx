@@ -15,8 +15,9 @@ export default function PostView({ post, saveButton, author, comments }) {
           ))}
         </ul>
       )}
-      <p>Likes: {post.reactions.likes}</p>
-      <p>Views: {post.views}</p>
+      <p className="meta">
+        Likes: {post.reactions.likes} · Views: {post.views}
+      </p>
       <Link to="/">Go home</Link>
     </article>
   )
