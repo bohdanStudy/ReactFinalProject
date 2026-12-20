@@ -1,17 +1,23 @@
-import { Outlet, Link } from 'react-router'
-import { useSavedContext } from '../state/savedContext'
+import { Outlet, Link, NavLink } from 'react-router'
+import { useSavedStore } from '../state/savedStore'
 
 export default function Layout() {
-  const posts = useSavedContext()
+  const count = useSavedStore((state) => state.saved.length)
 
   return (
     <>
-      <header>
-        <nav aria-label="Main">
-          <Link to="/">Home</Link>
-          {' | '}
-          <Link to="/saved">Saved: {posts.length}</Link>
-        </nav>
+      <header className="site-header">
+        <div className="site-header-inner">
+          <Link to="/" className="brand">
+            Blog
+          </Link>
+          <nav aria-label="Main">
+            <NavLink to="/" end>
+              Home
+            </NavLink>
+            <NavLink to="/saved">Saved: {count}</NavLink>
+          </nav>
+        </div>
       </header>
       <main>
         <Outlet />

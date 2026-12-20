@@ -1,19 +1,19 @@
-import { useSavedContext, useSavedDispatch } from '../state/savedContext'
+import { useSavedStore } from '../state/savedStore'
 
 export default function SavePostButton({ post }) {
-  const posts = useSavedContext()
-  const dispatch = useSavedDispatch()
-  const isSaved = posts.some((savedPost) => savedPost.id === post.id)
-
-  function toggleSaved() {
-    dispatch({
-      type: isSaved ? 'post_unsaved' : 'post_saved',
-      data: isSaved ? post.id : post,
-    })
-  }
+  const isSaved = useSavedStore((state) =>
+    state.saved.some((p) => p.id === post.id),
+  )
+  const savePost = useSavedStore((state) => state.savePost)
+  const unsavePost = useSavedStore((state) => state.unsavePost)
 
   return (
-    <button type="button" aria-pressed={isSaved} onClick={toggleSaved}>
+    <button
+      type="button"
+      aria-pressed={isSaved}
+      aria-label={`Save post: ${post.title}`}
+      onClick={() => (isSaved ? unsavePost(post.id) : savePost(post))}
+    >
       Save
     </button>
   )

@@ -1,11 +1,11 @@
 import { Link } from 'react-router'
-import { useSavedContext, useSavedDispatch } from '../state/savedContext'
+import { useSavedStore } from '../state/savedStore'
 
 export default function SavedPage() {
-  const posts = useSavedContext()
-  const dispatch = useSavedDispatch()
+  const saved = useSavedStore((state) => state.saved)
+  const unsavePost = useSavedStore((state) => state.unsavePost)
 
-  if (posts.length === 0) {
+  if (saved.length === 0) {
     return (
       <section>
         <h1>Saved posts</h1>
@@ -17,13 +17,14 @@ export default function SavedPage() {
   return (
     <section>
       <h1>Saved posts</h1>
-      <ul>
-        {posts.map((post) => (
+      <ul className="saved-list">
+        {saved.map((post) => (
           <li key={post.id}>
             <Link to={`/posts/${post.id}`}>{post.title}</Link>
             <button
               type="button"
-              onClick={() => dispatch({ type: 'post_unsaved', data: post.id })}
+              aria-label={`Remove from saved: ${post.title}`}
+              onClick={() => unsavePost(post.id)}
             >
               Remove
             </button>
